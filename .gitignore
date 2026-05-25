@@ -1,0 +1,21 @@
+# Local skill state — never commit (active + history)
+# These contain in-progress contribution data specific to your machine.
+state/
+
+# Cloned target repos — one shared clone per upstream, branches per issue.
+# Each user clones their own; never ship someone else's working tree.
+repos/
+
+# Claude Code internals — only ship the actual skill files.
+# settings.local.json holds machine-specific permission allowlists;
+# projects.json under .claude/ is Claude Code session metadata, NOT
+# the skill's own projects.json (which lives at the repo root).
+.claude/*
+!.claude/skills/
+!.claude/skills/**
+
+# OS / editor cruft
+.DS_Store
+*.swp
+.idea/
+.vscode/
