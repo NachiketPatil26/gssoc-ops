@@ -26,7 +26,7 @@ The skill checks all of this on first run and tells you exactly what to install 
 ## Install
 
 ```bash
-git clone https://github.com/<your-fork>/gssoc-ops.git
+git clone https://github.com/NachiketPatil26/gssoc-ops.git
 cd gssoc-ops
 claude
 ```
