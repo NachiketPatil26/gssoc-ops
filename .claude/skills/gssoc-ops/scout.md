@@ -74,16 +74,20 @@ shape matches, treat as malformed and ask the user to re-paste.
 If you parsed a fresh blob from the user's message, write the **full
 payload as you received it** to `projects.json` at the project root using
 the Write tool. Do not modify the structure. Skip this if you read from
-disk. Whenever `projects.json` is updated, also delete `PROJECTS.md` so
-it gets regenerated below.
+disk. Whenever `projects.json` is updated, also delete both cache files
+(`PROJECTS.md` and the legacy alias `PROJECT.md`) so they get
+regenerated below.
 
 ### Step 5 — Render or reuse the table
 
-The table is **cached** at `PROJECTS.md` at the project root. The
-project list is fixed for the season, so the table only needs to be
-generated once.
+The table is **cached** at `PROJECTS.md` at the project root. For
+compatibility with older prompts and user habits, also maintain
+`PROJECT.md` with the same content. The project list is fixed for the
+season, so the table only needs to be generated once.
 
-- **If `PROJECTS.md` exists**, do not re-render the full table. Output:
+- **If `PROJECTS.md` exists**, do not re-render the full table. Ensure
+  `PROJECT.md` also exists; if it is missing, write the same table
+  content there. Output:
 
   ```
   Project list ready (N projects) — see [PROJECTS.md](PROJECTS.md).
@@ -97,7 +101,9 @@ generated once.
 
   1. Build the table content (see "Table format" below).
   2. Write it to `PROJECTS.md` at the project root using the Write tool.
-  3. Output:
+  3. Write the same content to `PROJECT.md` at the project root using
+     the Write tool.
+  4. Output:
 
      ```
      Generated [PROJECTS.md](PROJECTS.md) — N projects ready to browse.
