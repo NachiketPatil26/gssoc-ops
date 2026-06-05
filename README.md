@@ -104,6 +104,7 @@ You then review the PR on GitHub and click "Ready for review" when you're happy 
 
 - **`projects.json`** — the GSSoC project list, fetched from the official site. Refresh instructions below.
 - **`PROJECTS.md`** — human-readable table generated from `projects.json`. Open it to browse projects.
+- **`PROJECT.md`** — compatibility alias with the same table for older prompts or workflows that look for the singular filename.
 - **`state/active/`** — your current contribution-in-progress (project + issue + branch + PR URL).
 - **`state/history/`** — past contributions, archived automatically when you start a new one.
 - **`repos/{repo-name}/`** — local clones of the repos you contribute to. One per upstream; branches per issue.
@@ -119,8 +120,8 @@ You then review the PR on GitHub and click "Ready for review" when you're happy 
 4. Find the XHR request named `projects`. Click it.
 5. Copy the response JSON (the full body, including `{ "projects": [...], "total": ... }`).
 6. Save it to `projects.json` at the repo root, replacing the existing file.
-7. Delete `PROJECTS.md` so it gets regenerated next scout.
-8. Run `/gssoc-ops scout` again — it'll write a fresh `PROJECTS.md`.
+7. Delete `PROJECTS.md` and `PROJECT.md` so they get regenerated next scout.
+8. Run `/gssoc-ops scout` again — it'll write fresh `PROJECTS.md` and `PROJECT.md` files.
 
 ## Safety
 
